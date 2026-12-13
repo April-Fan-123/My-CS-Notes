@@ -825,3 +825,237 @@ A while loop checks its condition before each repetition.
 A for loop combines initialization, condition, and update in one statement.
 
 Always make sure the loop counter changes correctly; otherwise, the loop may never stop.
+
+
+
+November 26, 2026
+
+1. Infinite Loops
+
+An infinite loop is a loop that continues running without stopping because its condition is always true.
+
+Example: Making a Cat Meow Non-stop
+
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    while (true)
+    {
+        printf("meow\n");
+    }
+}
+
+Explanation:
+
+while (true): The condition is always true, so the loop keeps running.
+
+printf("meow\n");: Prints "meow" repeatedly.
+
+Since there is no condition that makes the loop stop, it continues indefinitely.
+
+How to Stop an Infinite Loop
+
+Press Control + C in the terminal to interrupt the running program.
+
+Otherwise, the program will continue running and you will not regain control of the terminal until it is interrupted.
+
+2. Getting User Input
+
+What if we want to ask the user how many times they want the cat to meow?
+
+We can use get_int() to get an integer from the user.
+
+Version 1: Using if
+
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n = get_int("What's n? ");
+
+    if (n < 0)
+    {
+        n = get_int("What's n? ");
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        printf("meow\n");
+    }
+}
+
+Explanation:
+
+get_int(): Asks the user to enter an integer.
+
+if (n < 0): Checks whether the input is negative.
+
+If the input is negative, the program asks the user again.
+
+for (int i = 0; i < n; i++): Prints "meow" n times.
+
+Problem:
+
+An if statement only checks the condition once.
+
+If the user enters a negative number again, the program does not ask for another input. It simply continues with the negative value, and the for loop does not execute.
+
+Therefore, this version does not fully prevent negative input.
+
+3. Repeating Input Validation
+
+Version 2: Using Multiple if Statements
+
+One way to solve the problem is to add more if statements.
+
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n = get_int("What's n? ");
+
+    if (n < 0)
+    {
+        n = get_int("What's n? ");
+
+        if (n < 0)
+        {
+            n = get_int("What's n? ");
+
+            if (n < 0)
+            {
+                n = get_int("What's n? ");
+            }
+        }
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        printf("meow\n");
+    }
+}
+
+Problem:
+
+Every additional attempt requires writing another if statement.
+
+The code becomes increasingly complicated.
+
+There is no practical limit to how many times the user might enter a negative number.
+
+This approach is inefficient and difficult to maintain.
+
+4. Version 3: Using while, continue and break
+
+A better solution is to use a while loop to repeatedly ask the user for input until a valid number is entered.
+
+Example
+
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+
+    while (true)
+    {
+        n = get_int("What's n? ");
+
+        if (n < 0)
+        {
+            continue;
+        }
+        else
+        {
+            break;
+        }
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        printf("meow\n");
+    }
+}
+
+Explanation
+
+1. while (true)
+
+Creates an infinite loop that keeps asking the user for input.
+
+2. continue
+
+If the user enters a negative number, continue skips the remaining code in the current iteration and starts the next iteration of the loop.
+
+This means the program asks the user for another number.
+
+3. break
+
+If the user enters a non-negative number, break immediately exits the while loop.
+
+The program then moves on to the for loop.
+
+4. for loop
+
+Prints "meow" the number of times specified by the user.
+
+Example Output
+
+If the user enters:
+
+What's n? -2
+What's n? -5
+What's n? 3
+
+The program outputs:
+
+meow
+meow
+meow
+
+The program keeps asking until the user enters a non-negative number.
+
+5. Important Keywords
+
+Keyword
+
+Meaning
+
+while
+
+Repeats a block of code while a condition is true
+
+true
+
+Represents a Boolean value that is always true
+
+continue
+
+Skips the rest of the current iteration and starts the next one
+
+break
+
+Immediately exits the current loop
+
+Key Takeaways
+
+An infinite loop continues running as long as its condition remains true.
+
+Control + C interrupts a running program in the terminal.
+
+get_int() gets an integer from the user.
+
+An if statement checks a condition once, while a while loop can check it repeatedly.
+
+Multiple if statements can make code unnecessarily complicated.
+
+continue skips the current iteration and starts the next one.
+
+break immediately exits a loop.
+
+Input validation ensures that the user enters an acceptable value before the program continues.
