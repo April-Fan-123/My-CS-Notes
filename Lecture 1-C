@@ -1059,3 +1059,489 @@ continue skips the current iteration and starts the next one.
 break immediately exits a loop.
 
 Input validation ensures that the user enters an acceptable value before the program continues.
+
+
+
+December 15, 2026
+
+1. Variable Scope
+
+Understanding the Problem in Version 3
+
+In the previous version of our program, the terminal showed an error related to variable n on line 19.
+
+Why does this happen if we already defined n earlier?
+
+The problem is called scope (变量作用域).
+
+Scope determines where a variable can be accessed in a program.
+
+If a variable is declared inside a loop or a pair of curly braces { }, it generally only exists within that block.
+
+For example:
+
+while (true)
+{
+    int n = get_int("What's n? ");
+}
+
+printf("%i\n", n); // Error: n is not accessible here
+
+The variable n was declared inside the loop, so it cannot be accessed outside the loop.
+
+How to Fix It
+
+Declare the variable outside the loop, then assign its value inside the loop.
+
+int n;
+
+while (true)
+{
+    n = get_int("What's n? ");
+
+    if (n >= 0)
+    {
+        break;
+    }
+}
+
+Important difference:
+
+int n = get_int("What's n? ");
+
+Declares a variable and assigns it a value.
+
+n = get_int("What's n? ");
+
+Assigns a value to an already declared variable.
+
+2. Improving the Input Validation Loop
+
+We can make the previous code more concise.
+
+Version 1: Using while, break
+
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+
+    while (true)
+    {
+        n = get_int("What's n? ");
+
+        if (n >= 0)
+        {
+            break;
+        }
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        printf("meow\n");
+    }
+}
+
+Explanation:
+
+int n;: Declares the variable outside the loop so it can be accessed later.
+
+while (true): Keeps asking the user for input.
+
+if (n >= 0): Checks whether the input is non-negative.
+
+break: Exits the loop when a valid number is entered.
+
+The for loop prints "meow" the specified number of times.
+
+3. Do-While Loop
+
+Another structure for input validation is the do-while loop.
+
+Example
+
+#include <cs50.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+
+    do
+    {
+        n = get_int("What's n? ");
+    }
+    while (n < 0);
+
+    for (int i = 0; i < n; i++)
+    {
+        printf("meow\n");
+    }
+}
+
+How Does a Do-While Loop Work?
+
+A do-while loop executes the code block first and checks the condition afterward.
+
+Syntax:
+
+do
+{
+    // Code to execute
+}
+while (condition);
+
+The main difference:
+
+while Loop
+
+do-while Loop
+
+Checks the condition at the beginning
+
+Checks the condition at the end
+
+May execute zero times
+
+Always executes at least once
+
+Repeats if the condition is true
+
+Repeats if the condition is true
+
+Why is this useful?
+
+Sometimes, we need to ask the user a question at least once.
+
+A do-while loop allows us to:
+
+Ask the user for input.
+
+Check whether the input is valid.
+
+Ask again if the condition is true.
+
+For example, while (n < 0) means the program keeps asking as long as the number is negative.
+
+4. Functions
+
+Instead of writing the same code repeatedly, we can create a function.
+
+A function is a reusable block of code that performs a specific task.
+
+Version 1: Creating a meow() Function
+
+#include <cs50.h>
+#include <stdio.h>
+
+void meow(void)
+{
+    printf("meow\n");
+}
+
+int main(void)
+{
+    for (int i = 0; i < 3; i++)
+    {
+        meow();
+    }
+}
+
+Explanation:
+
+void: Means the function does not return a value.
+
+meow: The function name.
+
+meow(): Calls the function.
+
+void inside the parentheses means the function does not take any arguments.
+
+The for loop calls meow() three times.
+
+5. Function Prototypes
+
+Sometimes, putting many functions above main() can make the code less organized.
+
+We can place the function definition after main() by using a function prototype.
+
+Example
+
+#include <cs50.h>
+#include <stdio.h>
+
+// Function prototype
+void meow(void);
+
+int main(void)
+{
+    for (int i = 0; i < 3; i++)
+    {
+        meow();
+    }
+}
+
+// Function definition
+void meow(void)
+{
+    printf("meow\n");
+}
+
+What Is a Function Prototype?
+
+A function prototype tells the compiler about a function before it is used.
+
+For example:
+
+void meow(void);
+
+It tells the compiler:
+
+Function name: meow
+
+Return type: void
+
+Arguments: None
+
+Function Signature
+
+The function definition begins with its function signature:
+
+void meow(void)
+
+It specifies the function's return type, name, and parameters.
+
+6. Functions with Arguments
+
+We can improve the program further by allowing the user to decide how many times the cat should meow.
+
+Example
+
+#include <cs50.h>
+#include <stdio.h>
+
+void meow(int n);
+
+int main(void)
+{
+    int n = get_int("What's n? ");
+
+    meow(n);
+}
+
+void meow(int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        printf("meow\n");
+    }
+}
+
+Explanation:
+
+void meow(int n);: Declares a function that takes an integer argument.
+
+int n: The function parameter.
+
+meow(n);: Calls the function and passes the value of n to it.
+
+The function uses n to determine how many times to print "meow".
+
+Arguments vs. Parameters
+
+Argument: The actual value passed to a function when it is called.
+
+Parameter: The variable that receives the value inside the function definition.
+
+For example:
+
+int n = 3;
+meow(n);
+
+Here, n is the argument passed to meow().
+
+void meow(int times)
+
+Here, times is the parameter that receives the argument.
+
+7. Correctness, Design, and Style
+
+These are three important principles of programming.
+
+Correctness
+
+Does the code work the way it is supposed to?
+
+The program should produce the expected result and handle inputs correctly.
+
+Design
+
+Is the code well-organized and efficient?
+
+For example, we can improve the design by:
+
+Avoiding unnecessary repetition.
+
+Breaking a large program into smaller functions.
+
+Making the code simpler and easier to maintain.
+
+Style
+
+Is the code easy to read and visually organized?
+
+Good programming style includes:
+
+Clear variable and function names.
+
+Consistent indentation.
+
+Proper spacing.
+
+Well-organized code.
+
+8. Combining Functions and Input Validation
+
+Our final goal is to make sure the number of times the cat meows is either zero or positive, never negative.
+
+We can separate the program into two functions:
+
+get_n(): Gets a valid non-negative integer from the user.
+
+meow(): Prints "meow" the specified number of times.
+
+Final Version
+
+#include <cs50.h>
+#include <stdio.h>
+
+int get_n(void);
+void meow(int times);
+
+int main(void)
+{
+    // Get a number from the user
+    int n = get_n();
+
+    // Meow that number of times
+    meow(n);
+}
+
+int get_n(void)
+{
+    int n;
+
+    do
+    {
+        n = get_int("What's n? ");
+    }
+    while (n < 0);
+
+    return n;
+}
+
+void meow(int times)
+{
+    // Meow some number of times
+    for (int i = 0; i < times; i++)
+    {
+        printf("meow\n");
+    }
+}
+
+Understanding the Final Code
+
+1. Function Prototypes
+
+int get_n(void);
+void meow(int times);
+
+These tell the compiler about the functions before they are used.
+
+2. main()
+
+int n = get_n();
+meow(n);
+
+The main function:
+
+Calls get_n() to get a valid number.
+
+Passes that number to meow().
+
+3. get_n()
+
+int get_n(void)
+{
+    int n;
+
+    do
+    {
+        n = get_int("What's n? ");
+    }
+    while (n < 0);
+
+    return n;
+}
+
+Keeps asking until the user enters a non-negative number.
+
+return n; sends the valid number back to the function that called it.
+
+4. meow()
+
+void meow(int times)
+{
+    for (int i = 0; i < times; i++)
+    {
+        printf("meow\n");
+    }
+}
+
+Receives the number of repetitions through times.
+
+Uses a for loop to print "meow".
+
+void means it does not return a value.
+
+9. Arguments → Functions → Side Effects
+
+These concepts are connected:
+
+Arguments → Functions → Side Effects
+
+Arguments: Values passed into a function.
+
+Functions: Reusable blocks of code that perform a task.
+
+Side Effects: Changes or actions caused by a function beyond simply returning a value.
+
+For example:
+
+printf("meow\n");
+
+The function printf() produces a side effect because it displays text on the screen.
+
+Key Takeaways
+
+Scope determines where a variable can be accessed.
+
+Variables declared inside a block generally cannot be accessed outside that block.
+
+Declare a variable outside a loop if it needs to be used afterward.
+
+while checks its condition before executing the loop body.
+
+do-while executes its body at least once before checking the condition.
+
+Functions help organize code and avoid repetition.
+
+Function prototypes allow function definitions to appear after main().
+
+Arguments are passed into functions, while parameters receive them.
+
+return sends a value back to the caller.
+
+Good programming requires correctness, design, and style.
